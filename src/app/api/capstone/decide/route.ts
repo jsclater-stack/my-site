@@ -1,12 +1,19 @@
-import { notBuiltYet } from "@/lib/not-built-yet";
+import { NextResponse } from "next/server";
+import { looksLikeProblem, solveProblem } from "@/lib/capstone";
+import { saveLatest } from "@/lib/capstone-store";
 
-/**
- * ── TODO: Lane 5 — Challenge 5, "Capstone" ───────────────────────────────
- * The platform will POST decision probes for your chosen domain here; your
- * service returns the empirically best action with its expected value. See
- * the challenge page for the contract.
- * Until then it returns 501 so probes honestly fail.
- */
-export async function POST() {
-  return notBuiltYet(5, "Capstone: Advocacy + Live Decision Service");
+export const maxDuration = 10;
+
+export async function POST(req: Request) {
+  const problem = await req.json().catch(() => null);
+  if (!looksLikeProblem(problem)) {
+    return NextResponse.json(
+      { error: "expected a capstone-decision problem with scenario, candidates, limit and dag" },
+      { status: 400 }
+    );
+  }
+
+  const { answer, summary } = solveProblem(problem);
+  if (problem.yours === true) await saveLatest(problem, answer, summary);
+  return NextResponse.json(answer);
 }

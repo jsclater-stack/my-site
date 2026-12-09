@@ -11,7 +11,8 @@
     "try-simulator": "node scripts/try-simulator.mjs",
     "draw-dag": "python scripts/draw-dag.py",
     "try-causality": "node scripts/try-causality.mjs",
-    "draw-causality-dags": "python scripts/draw-causality-dags.py"
+    "draw-causality-dags": "python scripts/draw-causality-dags.py",
+    "try-capstone": "node scripts/try-capstone.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.0",
