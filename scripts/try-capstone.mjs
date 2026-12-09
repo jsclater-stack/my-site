@@ -177,14 +177,21 @@ try {
 }
 
 let correct = 0;
+const firstTry = await post(makeProblem(99));
+if (firstTry.problem && /HTTP 501|HTTP 404/.test(firstTry.problem)) {
+  console.log(`\n  \u2717 ${firstTry.problem}: this site is still running the placeholder.`);
+  console.log("    Push your capstone code (git add -A, git commit, git push), wait for Vercel to show Ready, then run this again.\n");
+  process.exit(1);
+}
 for (let i = 0; i < 14; i++) {
   const p = makeProblem(i);
   const t = truth(p);
   const { answer, problem, ms } = await post(p);
   const miss = problem ?? grade(answer, t);
-  if (miss) console.log(`  ✗ ${p.probeId.padEnd(7)} ${miss}`);
-  if (miss && process.env.DEBUG) console.log(JSON.stringify({ limit: p.limit, truth: t.outcomes, yours: answer?.outcomes }));
-  else {
+  if (miss) {
+    console.log(`  ✗ ${p.probeId.padEnd(7)} ${miss}`);
+    if (process.env.DEBUG) console.log(JSON.stringify({ limit: p.limit, truth: t.outcomes, yours: answer?.outcomes }));
+  } else {
     correct++;
     console.log(`  ✓ ${p.probeId.padEnd(7)} ${answer.action.padEnd(8)} (${ms} ms)`);
   }
