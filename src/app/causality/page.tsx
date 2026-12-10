@@ -47,8 +47,9 @@ export default async function CausalityPage() {
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Decision tool</p>
       <h1 className="mt-3 text-4xl font-bold">{title}</h1>
       <p className="mt-5 max-w-prose text-lg text-muted">
-        {context.narrative ??
-          "No data checked yet."}
+        {answer
+          ? `Does ${x} change ${y}? Checked on ${latest?.summary?.n ?? "the"} rows of data, taking ${z} into account.`
+          : "No data checked yet."}
       </p>
 
       <section className="mt-10 rounded-xl border border-line bg-surface p-6">
@@ -81,15 +82,13 @@ export default async function CausalityPage() {
               : `don't split by ${z}; the overall comparison is the right one.`}
           </p>
         ) : null}
-        {answer?.reasoning ? <p className="mt-2 text-sm text-muted">{answer.reasoning}</p> : null}
       </section>
 
       {latest?.summary && structure ? (
         <section className="mt-6 rounded-xl border border-line bg-surface p-6">
           <h2 className="text-xl font-bold">Overall gap vs gap within groups</h2>
           <p className="mt-2 text-sm text-muted">
-            Gap in {y} between {context.x1 ?? "x = 1"} and {context.x0 ?? "x = 0"}, overall and inside
-            each group of {z}. The highlighted bar is the one the answer relies on.
+            Gap in {y} between {context.x1 ?? "x = 1"} and {context.x0 ?? "x = 0"}. The dark bar is the one the answer uses.
           </p>
           <GapChart summary={latest.summary} structure={structure} zLabel={z} />
         </section>

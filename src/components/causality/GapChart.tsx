@@ -76,7 +76,7 @@ export function GapChart({
         })}
       </div>
       <p className="mt-3 text-xs text-muted">
-        Bars inside the dashed band (±0.35) are too small to count as a real effect.
+        Gaps inside the dashed lines (under 0.35 either way) are too small to count.
       </p>
     </div>
   );
