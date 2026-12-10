@@ -41,7 +41,7 @@ export default function HomePage() {
             {profile.tagline}
           </p>
           <h1 className="mt-3 text-5xl font-bold">{profile.displayName}</h1>
-          <p className="mt-5 max-w-prose text-lg text-muted">{profile.bio}</p>
+          <p className="mt-5 max-w-prose text-lg text-muted">Interpretable Data Models</p>
         </div>
         <figure>
           {/* eslint-disable-next-line @next/next/no-img-element */}
