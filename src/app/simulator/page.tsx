@@ -28,8 +28,9 @@ export default async function SimulatorPage() {
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Decision tool</p>
       <h1 className="mt-3 text-4xl font-bold">{title}</h1>
       <p className="mt-5 max-w-prose text-lg text-muted">
-        {game?.scenario ??
-          "No game played yet."}
+        {game
+          ? `Buy in with $${game.buyIn.toLocaleString("en-US")}. Each year a coin flip moves the share you stake up ${game.upPct}% or down ${game.downPct}%, for ${game.horizonYears} years.`
+          : "No game played yet."}
       </p>
 
       <section className="mt-10 rounded-xl border border-line bg-surface p-6">
@@ -54,16 +55,13 @@ export default async function SimulatorPage() {
             </dd>
           </div>
         </dl>
-        {latest?.answer.reasoning ? (
-          <p className="mt-4 text-sm text-muted">{latest.answer.reasoning}</p>
-        ) : null}
       </section>
 
       {latest?.candidates?.length ? (
         <section className="mt-6 rounded-xl border border-line bg-surface p-6">
           <h2 className="text-xl font-bold">Typical final balance for each stake</h2>
           <p className="mt-2 text-sm text-muted">
-            Each bar is 20,000 simulated investors. The highlighted bar is the stake that leaves the typical investor with the most.
+            Each bar is 20,000 simulated investors.
           </p>
           <StakeChart
             candidates={latest.candidates}
