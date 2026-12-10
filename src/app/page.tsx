@@ -39,11 +39,25 @@ export default function HomePage() {
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
       {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-        {profile.tagline}
-      </p>
-      <h1 className="mt-3 text-5xl font-bold">{profile.displayName}</h1>
-      <p className="mt-5 max-w-prose text-lg text-muted">{profile.bio}</p>
+      <div className="grid items-center gap-8 sm:grid-cols-[1fr_15rem]">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+            {profile.tagline}
+          </p>
+          <h1 className="mt-3 text-5xl font-bold">{profile.displayName}</h1>
+          <p className="mt-5 max-w-prose text-lg text-muted">{profile.bio}</p>
+        </div>
+        <figure>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/tennis.jpg"
+            alt="James on court for Delaware Men's Tennis, holding a racket and two balls"
+            width={861}
+            height={955}
+            className="w-full rounded-2xl border border-line object-cover"
+          />
+        </figure>
+      </div>
 
       {/* ── Portfolio of decision services ───────────────────────────── */}
       <section className="mt-14">
