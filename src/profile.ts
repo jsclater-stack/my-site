@@ -52,7 +52,7 @@ export const profile = {
   rosterVisibility: "class" as "class" | "professor-only",
 
   /** A one-line tagline for your home page. Make it yours. */
-  tagline: "Finance & Business Analytics · University of Delaware · D1 Tennis Captain",
+  tagline: "Finance & Business Analytics · UD · D1 Tennis Captain",
 
   /**
    * A short bio for your home page: two or three sentences, written like
