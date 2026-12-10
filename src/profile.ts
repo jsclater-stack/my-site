@@ -30,12 +30,12 @@ export const profile = {
    */
   funFacts: [
     "At the beginning of this semester I took the cheapest possible public transport journey up to New York, taking me 5 hours there, 5 hours back - all in one day and for one meeting.",
-    "I have been to all but 3 countries in europe",
+    "I'm in the 99th percentile on chess.com.",
   ],
 
   /** One decision you're proud of, in a sentence. */
-  decisionImProudOf: 
-    "I have invested all of my free time into getting a job in New York or Boston - made much more difficult because I am an international student",
+  decisionImProudOf:
+    "Committing to learning Liszt's Liebestraum on the piano, even though I stopped learning the piano when I was 10.",
 
   /**
    * Your photo. Replace public/photo.svg with a real photo of you
