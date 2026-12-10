@@ -9,6 +9,16 @@ interface Entry {
 }
 
 /**
+ * Automated checks (npm run selfcheck and the course's daily probe) sign the
+ * guestbook to prove the database round-trip works. /api/guestbook still
+ * returns their entries, because those checks read them back; the page just
+ * doesn't show them to visitors.
+ */
+const TEST_SIGNERS = new Set(["Selfcheck", "Course Probe"]);
+const isTestEntry = (entry: Entry) =>
+  TEST_SIGNERS.has(entry.name) || /^Hello from (selfcheck|the grader) \(/.test(entry.message);
+
+/**
  * The guestbook UI. Talks to your own /api/guestbook routes, which talk to
  * your own Supabase table (see supabase/guestbook.sql). Until your env vars
  * are set, it shows a friendly setup nudge instead of breaking.
@@ -32,7 +42,7 @@ export function Guestbook() {
       return;
     }
     setError(null);
-    setEntries(body);
+    setEntries((body as Entry[]).filter((entry) => !isTestEntry(entry)));
   }
 
   useEffect(() => {
