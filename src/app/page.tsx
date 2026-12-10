@@ -10,28 +10,24 @@ import { Guestbook } from "@/components/Guestbook";
 
 const SERVICES = [
   {
-    lane: 2,
     title: "Reasoning & Uncertainty",
     href: "/reasoning",
-    blurb: "Audits syllogisms, updates on base rates, reads Bernoulli businesses.",
+    blurb: "Checks whether an argument holds, updates the odds on new evidence, and values a simple bet.",
   },
   {
-    lane: 3,
     title: "Decision Simulator",
     href: "/simulator",
-    blurb: "Simulates investment games and recommends the growth-optimal stake.",
+    blurb: "How much to invest each year in a risky coin-flip game.",
   },
   {
-    lane: 4,
     title: "Causality Audit",
     href: "/causality",
-    blurb: "Tells forks from pipes from colliders, and when to stratify.",
+    blurb: "Tells whether a pattern in data is real, and when to split the data to find out.",
   },
   {
-    lane: 5,
-    title: "Capstone: Live Decision Service",
+    title: "Capstone: Decision Service",
     href: "/capstone",
-    blurb: "A full advocacy report on a real decision domain, backed by data.",
+    blurb: "A one-page report telling a bakery owner how many loaves to bake.",
   },
 ];
 
@@ -59,25 +55,20 @@ export default function HomePage() {
         </figure>
       </div>
 
-      {/* ── Portfolio of decision services ───────────────────────────── */}
+      {/* ── Decision tools ───────────────────────────────────────────── */}
       <section className="mt-14">
-        <h2 className="text-2xl font-bold">A portfolio of decision services</h2>
-        <p className="mt-2 max-w-prose text-muted">
-          Over the semester this site grows one live decision service per lane. Here&apos;s
-          what&apos;s coming:
-        </p>
+        <h2 className="text-2xl font-bold">Decision Tools</h2>
+        <p className="mt-2 max-w-prose text-muted">A portfolio of automated decision makers.</p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {SERVICES.map((s) => (
-            <li key={s.lane} className="rounded-xl border border-line border-t-4 border-t-accent bg-surface p-5 transition hover:border-t-highlight">
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted">
-                Lane {s.lane}
-              </p>
-              <h3 className="mt-1 font-bold">
-                <Link href={s.href} className="transition hover:text-accent">
-                  {s.title}
-                </Link>
-              </h3>
-              <p className="mt-1.5 text-sm text-muted">{s.blurb}</p>
+            <li key={s.href}>
+              <Link
+                href={s.href}
+                className="group block h-full rounded-xl border border-line border-t-4 border-t-accent bg-surface p-5 transition hover:border-t-highlight hover:shadow-sm"
+              >
+                <h3 className="font-bold transition group-hover:text-accent">{s.title}</h3>
+                <p className="mt-1.5 text-sm text-muted">{s.blurb}</p>
+              </Link>
             </li>
           ))}
         </ul>
