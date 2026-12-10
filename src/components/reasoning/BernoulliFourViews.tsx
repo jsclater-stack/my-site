@@ -12,7 +12,7 @@ export function BernoulliFourViews({
   return (
     <div className="mt-4 grid gap-4 sm:grid-cols-2">
       <div className="rounded-lg border border-line p-3">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted">Table</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted">The chances</p>
         <table className="mt-2 w-full text-sm">
           <tbody>
             <tr>
@@ -28,9 +28,9 @@ export function BernoulliFourViews({
       </div>
 
       <div className="rounded-lg border border-line p-3">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted">Math</p>
+        <p className="text-xs font-semibold uppercase tracking-widest text-muted">The working</p>
         <p className="mt-2 font-mono text-sm">
-          E[payoff] = {theta.toFixed(2)} × {onSuccess} + {(1 - theta).toFixed(2)} × {onFailure}
+          Average payoff = {theta.toFixed(2)} × {onSuccess} + {(1 - theta).toFixed(2)} × {onFailure}
         </p>
         <p className="mt-1 font-mono text-sm">= {expectedValue.toFixed(2)}</p>
       </div>

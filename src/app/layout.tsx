@@ -62,8 +62,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <footer className="border-t-4 border-highlight bg-accent text-accent-ink/80">
           <div className="mx-auto max-w-3xl px-6 py-6 text-sm">
             <p>
-              {profile.displayName} · a portfolio of decision services ·{" "}
-              <span className="text-highlight">Good Decisions at Any Scale</span>
+              {profile.displayName} · Finance &amp; Business Analytics ·{" "}
+              <span className="text-highlight">University of Delaware</span>
             </p>
           </div>
         </footer>

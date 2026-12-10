@@ -78,7 +78,7 @@ export default function HomePage() {
       <section className="mt-14">
         <h2 className="text-2xl font-bold">Guestbook</h2>
         <p className="mt-2 max-w-prose text-muted">
-          Signed entries live in my own database: proof this site does a real round-trip.
+          Say hello or leave a note.
         </p>
         <Guestbook />
       </section>

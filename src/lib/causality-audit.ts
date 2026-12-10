@@ -123,6 +123,10 @@ export function verdictFor(structure: Structure, naive: number, stratified: numb
   }
 }
 
+/** "pressCoverage" → "press coverage" */
+const plainName = (label: string) =>
+  label.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[-_]/g, " ").toLowerCase();
+
 function reasoningFor(
   structure: Structure,
   causal: boolean,
@@ -130,16 +134,17 @@ function reasoningFor(
   stratified: number,
   context: CausalityContext
 ): string {
-  const x = context.xLabel ?? "X";
-  const z = context.zLabel ?? "the third variable";
-  const head = `Naive effect ${naive.toFixed(2)}, stratified effect ${stratified.toFixed(2)}.`;
+  const x = context.xLabel ? plainName(context.xLabel) : "the choice";
+  const z = context.zLabel ? plainName(context.zLabel) : "the third factor";
+  const head = `Overall gap ${naive.toFixed(2)}, gap within groups ${stratified.toFixed(2)}.`;
   const why: Record<Structure, string> = {
-    fork: `The third variable (${z}) was set before ${x} and steered it, so it is a common cause. Comparing within each of its levels blocks that back-door path; the stratified effect is the honest one.`,
-    pipe: `The third variable (${z}) comes after ${x} and carries its effect to the outcome. Comparing within its levels would block the very path we want to measure, so the overall comparison is the honest one.`,
-    collider: `The third variable (${z}) comes after ${x} and is pushed by both ${x} and the outcome. Comparing within its levels opens a false path and invents a gap; the overall comparison shows no real effect.`,
-    direct: `The third variable (${z}) did not steer ${x} and does not sit between ${x} and the outcome; both comparisons agree, so there is nothing to adjust for.`,
+    fork: `${z} was set before ${x} and helped decide it, so it affects both. Comparing within each group of ${z} removes its influence, so the within-group gap is the fair one.`,
+    pipe: `${z} comes after ${x} and is how ${x} affects the outcome. Splitting by ${z} would hide that effect, so the overall gap is the fair one.`,
+    collider: `${z} comes after ${x} and is affected by both ${x} and the outcome. Splitting by ${z} creates a gap that is not real, so the overall gap is the fair one.`,
+    direct: `${z} did not affect ${x} and is not on the path to the outcome. Both comparisons agree, so there is nothing to adjust for.`,
   };
-  return `${head} ${why[structure]} Verdict: ${causal ? "causal" : "not causal"}.`;
+  const sentence = why[structure].charAt(0).toUpperCase() + why[structure].slice(1);
+  return `${head} ${sentence} Answer: ${causal ? "causal" : "not causal"}.`;
 }
 
 export function auditDataset(rows: Row[], context: CausalityContext): {

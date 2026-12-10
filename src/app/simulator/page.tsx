@@ -25,30 +25,30 @@ export default async function SimulatorPage() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-14">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Lane 3</p>
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Decision tool</p>
       <h1 className="mt-3 text-4xl font-bold">{title}</h1>
       <p className="mt-5 max-w-prose text-lg text-muted">
         {game?.scenario ??
-          "No game scored yet. POST an investment game to /api/simulator/decide and this page will show the recommendation."}
+          "No game played yet."}
       </p>
 
       <section className="mt-10 rounded-xl border border-line bg-surface p-6">
         <h2 className="text-xl font-bold">Recommended stake</h2>
         <dl className="mt-4 grid gap-3 sm:grid-cols-3">
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-widest text-muted">Fraction</dt>
+            <dt className="text-xs font-semibold uppercase tracking-widest text-muted">Share to stake</dt>
             <dd className="mt-1 text-2xl font-bold">
               <span data-simulator="recommended-fraction">{fraction === null ? "—" : fraction.toFixed(2)}</span>
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-widest text-muted">Median finish</dt>
+            <dt className="text-xs font-semibold uppercase tracking-widest text-muted">Typical final balance</dt>
             <dd className="mt-1 text-2xl font-bold">
               $<span data-simulator="median-final">{median === null ? "—" : Math.round(median)}</span>
             </dd>
           </div>
           <div>
-            <dt className="text-xs font-semibold uppercase tracking-widest text-muted">P(loss)</dt>
+            <dt className="text-xs font-semibold uppercase tracking-widest text-muted">Chance of ending below the buy-in</dt>
             <dd className="mt-1 text-2xl font-bold">
               <span data-simulator="prob-loss">{probLoss === null ? "—" : probLoss.toFixed(3)}</span>
             </dd>
@@ -61,9 +61,9 @@ export default async function SimulatorPage() {
 
       {latest?.candidates?.length ? (
         <section className="mt-6 rounded-xl border border-line bg-surface p-6">
-          <h2 className="text-xl font-bold">Median final balance by stake</h2>
+          <h2 className="text-xl font-bold">Typical final balance for each stake</h2>
           <p className="mt-2 text-sm text-muted">
-            Each bar is 20,000 simulated investors. The highlighted row is the typical-investor winner.
+            Each bar is 20,000 simulated investors. The highlighted bar is the stake that leaves the typical investor with the most.
           </p>
           <StakeChart
             candidates={latest.candidates}
@@ -73,10 +73,10 @@ export default async function SimulatorPage() {
       ) : null}
 
       <section className="mt-6 rounded-xl border border-line bg-surface p-6">
-        <h2 className="text-xl font-bold">The model</h2>
+        <h2 className="text-xl font-bold">How the game works</h2>
         <p className="mt-2 text-sm text-muted">
-          Stake fraction <em>f</em> is a decision (the rectangle). Each year a coin flip moves wealth,
-          so the typical path — not the average one — is what we maximize.
+          The share you stake (the rectangle) is the only choice. Each year a coin flip moves the
+          money, so the tool picks the stake that does best for the typical investor, not the average one.
         </p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img

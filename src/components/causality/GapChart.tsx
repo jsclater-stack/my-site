@@ -31,7 +31,7 @@ export function GapChart({
       highlight: false,
     })),
     {
-      label: "Within levels",
+      label: "Within groups",
       gap: summary.stratifiedEffect,
       note: "weighted by size",
       highlight: !trustOverall,
