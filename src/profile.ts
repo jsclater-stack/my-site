@@ -58,7 +58,7 @@ export const profile = {
    * A short bio for your home page: two or three sentences, written like
    * a person, not a resume. What are you studying? What do you care about?
    */
-  bio: "I'm a business student at the University of Delaware learning to make good decisions at any scale. This site is my working portfolio: every course challenge deploys here as a live service.",
+  bio: "I'm a senior at the University of Delaware, originally from the UK, and motivated to start a career in the investment management space here in the US. This site is my coursework for my Interpretable Data Models class and illustrates different decision tools.",
 
   /**
    * Your GitHub repo URL. The course platform reads this from /api/health to
