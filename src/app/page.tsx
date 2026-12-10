@@ -54,7 +54,7 @@ export default function HomePage() {
             alt="James on court for Delaware Men's Tennis, holding a racket and two balls"
             width={861}
             height={955}
-            className="w-full rounded-2xl border border-line object-cover"
+            className="w-full rounded-2xl object-cover shadow-[10px_10px_0_0_var(--highlight)]"
           />
         </figure>
       </div>
@@ -68,7 +68,7 @@ export default function HomePage() {
         </p>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2">
           {SERVICES.map((s) => (
-            <li key={s.lane} className="rounded-xl border border-line bg-surface p-5">
+            <li key={s.lane} className="rounded-xl border border-line border-t-4 border-t-accent bg-surface p-5 transition hover:border-t-highlight">
               <p className="text-xs font-semibold uppercase tracking-widest text-muted">
                 Lane {s.lane}
               </p>

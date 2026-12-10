@@ -10,18 +10,19 @@
  */
 
 /** ── 1. Pick your palette ──────────────────────────────────────────────
- * One word from: "regatta" | "dune" | "orchard" | "noir"
+ * One word from: "bluehen" | "regatta" | "dune" | "orchard" | "noir"
  * (Or invent your own: copy a palette below, change the colors, name it.)
  */
-export const paletteChoice = "regatta";
+export const paletteChoice = "bluehen";
 
 /** ── 2. Pick your font pairing ─────────────────────────────────────────
- * One word from: "editorial" | "geometric" | "classic"
+ * One word from: "ledger" | "editorial" | "geometric" | "classic"
+ *   ledger    — Source Serif 4 headings, IBM Plex Sans body (finance/report feel)
  *   editorial — expressive serif headings, clean body (magazine feel)
  *   geometric — modern grotesk headings (tech/startup feel)
  *   classic   — high-contrast serif headings (timeless feel)
  */
-export const fontChoice = "editorial";
+export const fontChoice = "ledger";
 
 /** ── 3. (Optional) Override the accent ─────────────────────────────────
  * Set to any CSS color (e.g. "#c2410c" or "rebeccapurple") to replace the
@@ -49,9 +50,26 @@ export interface Palette {
   accent: string;
   /** Text ON the accent (buttons). */
   accentInk: string;
+  /** Optional second colour for small highlights (rules, frames, hovers). */
+  highlight?: string;
 }
 
 export const PALETTES: Record<string, Palette> = {
+  /**
+   * Blue Hen: Delaware navy and gold on warm cream. Navy carries the
+   * structure (header, footer, buttons, charts); gold is used sparingly
+   * for highlights, never for body text, so contrast stays accessible.
+   */
+  bluehen: {
+    paper: "#f7f4ec",
+    surface: "#ffffff",
+    ink: "#0f2140",
+    muted: "#55637a",
+    line: "#e4ddcc",
+    accent: "#14336b",
+    accentInk: "#ffffff",
+    highlight: "#e0b12b",
+  },
   /** Deep navy accent on warm paper — nautical, collegiate. */
   regatta: {
     paper: "#faf8f4",
@@ -96,6 +114,8 @@ export const PALETTES: Record<string, Palette> = {
 
 /** Font pairings map to the fonts loaded in src/app/fonts.ts. */
 export const FONT_PAIRINGS: Record<string, { heading: string; body: string }> = {
+  /** Source Serif 4 headings (annual-report gravitas) + IBM Plex Sans body (clear, data-minded). */
+  ledger: { heading: "var(--font-source-serif)", body: "var(--font-plex-sans)" },
   editorial: { heading: "var(--font-fraunces)", body: "var(--font-inter)" },
   geometric: { heading: "var(--font-space-grotesk)", body: "var(--font-inter)" },
   classic: { heading: "var(--font-lora)", body: "var(--font-inter)" },
@@ -108,6 +128,7 @@ export function resolvedTheme() {
   return {
     ...palette,
     accent: accentOverride ?? palette.accent,
+    highlight: palette.highlight ?? accentOverride ?? palette.accent,
     headingFont: fonts.heading,
     bodyFont: fonts.body,
   };

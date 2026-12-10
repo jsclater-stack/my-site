@@ -15,6 +15,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-highlight: var(--highlight);
   --font-heading: var(--heading-font);
   --font-body: var(--body-font);
 }
@@ -35,4 +36,17 @@ h3 {
   line-height: 1.15;
   letter-spacing: -0.015em;
   text-wrap: balance;
+}
+
+::selection {
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+/* Links inside running text get a gold underline. */
+main p a {
+  text-decoration: underline;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
