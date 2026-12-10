@@ -31,27 +31,27 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={fontVariables} style={themeVars}>
       <body className="flex min-h-screen flex-col">
         <header className="border-b border-line bg-surface">
-          <div className="mx-auto flex max-w-3xl items-baseline justify-between px-6 py-5">
+          <div className="mx-auto flex max-w-3xl flex-col gap-2 px-6 py-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6 sm:py-5">
             <Link href="/" className="font-heading text-lg font-bold tracking-tight">
               {profile.displayName}
             </Link>
-            <nav className="flex gap-5 text-sm font-medium text-muted">
-              <Link href="/" className="transition hover:text-accent">
+            <nav className="-mx-1 flex flex-wrap gap-x-4 gap-y-1 text-sm font-medium text-muted sm:mx-0 sm:gap-x-5">
+              <Link href="/" className="px-1 py-1 transition hover:text-accent sm:px-0">
                 Home
               </Link>
-              <Link href="/about" className="transition hover:text-accent">
+              <Link href="/about" className="px-1 py-1 transition hover:text-accent sm:px-0">
                 About
               </Link>
-              <Link href="/reasoning" className="transition hover:text-accent">
+              <Link href="/reasoning" className="px-1 py-1 transition hover:text-accent sm:px-0">
                 Reasoning
               </Link>
-              <Link href="/simulator" className="transition hover:text-accent">
+              <Link href="/simulator" className="px-1 py-1 transition hover:text-accent sm:px-0">
                 Simulator
               </Link>
-              <Link href="/causality" className="transition hover:text-accent">
+              <Link href="/causality" className="px-1 py-1 transition hover:text-accent sm:px-0">
                 Causality
               </Link>
-              <Link href="/capstone" className="transition hover:text-accent">
+              <Link href="/capstone" className="px-1 py-1 transition hover:text-accent sm:px-0">
                 Capstone
               </Link>
             </nav>
